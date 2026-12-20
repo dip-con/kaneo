@@ -828,6 +828,8 @@
 			"genericWebhookSectionSubtitle": "将项目任务事件以 JSON 形式发送到任意 HTTP 端点。",
 			"slackSectionTitle": "Slack 集成",
 			"slackSectionSubtitle": "通过 Incoming Webhook 将项目任务更新发送到 Slack 频道。",
+			"mattermostSectionTitle": "Mattermost Integration",
+			"mattermostSectionSubtitle": "Send project task updates into a Mattermost channel with an incoming webhook.",
 			"telegramSectionTitle": "Telegram 集成",
 			"telegramSectionSubtitle": "通过 Bot 将项目任务更新发送到 Telegram 聊天或话题。"
 		},
@@ -1017,6 +1019,44 @@
 			"browseNeedsCredentials": "输入 Gitea URL 和令牌以浏览",
 			"loadingRepos": "正在加载仓库…",
 			"retry": "重试"
+		},
+		"mattermostIntegration": {
+			"validation": {
+				"webhookInvalid": "Enter a valid https Mattermost webhook URL"
+			},
+			"toast": {
+				"saved": "Mattermost integration saved successfully",
+				"saveError": "Failed to save Mattermost integration",
+				"enabled": "Mattermost notifications enabled",
+				"disabled": "Mattermost notifications paused",
+				"updateError": "Failed to update Mattermost integration",
+				"removed": "Mattermost integration removed successfully",
+				"removeError": "Failed to remove Mattermost integration"
+			},
+			"connectionTitle": "Mattermost webhook connection",
+			"connectionHint": "Paste a Mattermost incoming webhook URL and choose which task events should be posted.",
+			"connected": "Connected",
+			"paused": "Paused",
+			"webhookLabel": "Incoming webhook URL",
+			"webhookPlaceholder": "https://chat.example.com/hooks/...",
+			"webhookHint": "In Mattermost, open Integrations > Incoming Webhooks, create one for the channel, and paste its URL here.",
+			"channelLabel": "Channel name",
+			"channelPlaceholder": "#milestones",
+			"channelHint": "Optional label for your reference. The destination channel is set on the Mattermost webhook.",
+			"eventsTitle": "Event notifications",
+			"eventsHint": "Choose which project changes should post to Mattermost.",
+			"events": {
+				"taskCreated": "New tasks",
+				"taskStatusChanged": "Status changes",
+				"taskPriorityChanged": "Priority changes",
+				"taskTitleChanged": "Title changes",
+				"taskDescriptionChanged": "Description changes",
+				"taskCommentCreated": "New comments"
+			},
+			"connect": "Connect Mattermost",
+			"saveChanges": "Save changes",
+			"update": "Update Mattermost",
+			"disconnect": "Disconnect"
 		},
 		"slackIntegration": {
 			"validation": {

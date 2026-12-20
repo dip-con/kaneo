@@ -667,7 +667,9 @@
 			"genericWebhookSectionTitle": "Γενικά Webhooks",
 			"genericWebhookSectionSubtitle": "Στείλτε γεγονότα εργασιών έργου σε οποιοδήποτε HTTP endpoint ως JSON.",
 			"slackSectionTitle": "Ενσωμάτωση Slack",
-			"slackSectionSubtitle": "Στείλτε ενημερώσεις εργασιών έργου σε κανάλι Slack μέσω εισερχόμενου webhook."
+			"slackSectionSubtitle": "Στείλτε ενημερώσεις εργασιών έργου σε κανάλι Slack μέσω εισερχόμενου webhook.",
+			"mattermostSectionTitle": "Mattermost Integration",
+			"mattermostSectionSubtitle": "Send project task updates into a Mattermost channel with an incoming webhook."
 		},
 		"projectVisibility": {
 			"pageTitle": "Ορατότητα έργου",
@@ -855,6 +857,44 @@
 			"browseNeedsCredentials": "Εισαγάγετε URL και token Gitea για περιήγηση",
 			"loadingRepos": "Φόρτωση αποθετηρίων…",
 			"retry": "Retry"
+		},
+		"mattermostIntegration": {
+			"validation": {
+				"webhookInvalid": "Enter a valid https Mattermost webhook URL"
+			},
+			"toast": {
+				"saved": "Mattermost integration saved successfully",
+				"saveError": "Failed to save Mattermost integration",
+				"enabled": "Mattermost notifications enabled",
+				"disabled": "Mattermost notifications paused",
+				"updateError": "Failed to update Mattermost integration",
+				"removed": "Mattermost integration removed successfully",
+				"removeError": "Failed to remove Mattermost integration"
+			},
+			"connectionTitle": "Mattermost webhook connection",
+			"connectionHint": "Paste a Mattermost incoming webhook URL and choose which task events should be posted.",
+			"connected": "Connected",
+			"paused": "Paused",
+			"webhookLabel": "Incoming webhook URL",
+			"webhookPlaceholder": "https://chat.example.com/hooks/...",
+			"webhookHint": "In Mattermost, open Integrations > Incoming Webhooks, create one for the channel, and paste its URL here.",
+			"channelLabel": "Channel name",
+			"channelPlaceholder": "#milestones",
+			"channelHint": "Optional label for your reference. The destination channel is set on the Mattermost webhook.",
+			"eventsTitle": "Event notifications",
+			"eventsHint": "Choose which project changes should post to Mattermost.",
+			"events": {
+				"taskCreated": "New tasks",
+				"taskStatusChanged": "Status changes",
+				"taskPriorityChanged": "Priority changes",
+				"taskTitleChanged": "Title changes",
+				"taskDescriptionChanged": "Description changes",
+				"taskCommentCreated": "New comments"
+			},
+			"connect": "Connect Mattermost",
+			"saveChanges": "Save changes",
+			"update": "Update Mattermost",
+			"disconnect": "Disconnect"
 		},
 		"slackIntegration": {
 			"channelHint": "Προαιρετική ετικέτα για τη δική σας αναφορά. Το Slack ελέγχει το πραγματικό κανάλι προορισμού από τη ρύθμιση του webhook.",
