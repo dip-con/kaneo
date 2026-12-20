@@ -199,7 +199,9 @@ function buildDeliveryContent(notification: {
     default:
       return {
         title: notification.title ?? "New bizcore FLOW notification",
-        body: notification.content ?? "You have a new notification in bizcore FLOW.",
+        body:
+          notification.content ??
+          "You have a new notification in bizcore FLOW.",
       };
   }
 }

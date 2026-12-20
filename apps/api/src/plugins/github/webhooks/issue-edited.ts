@@ -104,7 +104,9 @@ export async function handleIssueEdited(payload: IssueEditedPayload) {
           lastTitleSync.value === issue.title &&
           lastTitleSync.source === "kaneo"
         ) {
-          console.log("Skipping title update - already synced from bizcore FLOW");
+          console.log(
+            "Skipping title update - already synced from bizcore FLOW",
+          );
           shouldUpdateTitle = false;
         }
 
