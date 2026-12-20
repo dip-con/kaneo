@@ -845,6 +845,8 @@
 			"githubSectionSubtitle": "Synchronize tasks with GitHub issues and enable two-way sync.",
 			"giteaSectionTitle": "Gitea Integration",
 			"giteaSectionSubtitle": "Synchronize tasks with a self-hosted Gitea instance (issues, PRs, webhooks).",
+			"gitlabSectionTitle": "GitLab Integration",
+			"gitlabSectionSubtitle": "Move a main task to testing automatically when every linked GitLab issue is closed.",
 			"discordSectionTitle": "Discord Integration",
 			"discordSectionSubtitle": "Send project task updates into a Discord channel with a webhook.",
 			"genericWebhookSectionTitle": "Generic Webhooks",
@@ -1042,6 +1044,25 @@
 			"browseNeedsCredentials": "Enter Gitea URL and token to browse",
 			"loadingRepos": "Loading repositories…",
 			"retry": "Retry"
+		},
+		"gitlabIntegration": {
+			"toast": {
+				"saved": "GitLab integration saved",
+				"saveError": "Failed to save GitLab integration",
+				"removed": "GitLab integration removed",
+				"removeError": "Failed to remove GitLab integration",
+				"copied": "Copied"
+			},
+			"connectionHint": "Enter the GitLab project path to connect, then add the webhook URL and secret below under GitLab Settings > Webhooks (trigger: issue events only). Put a task key such as NC-12 in a GitLab issue title or description to link it to a task in this project.",
+			"connected": "Connected",
+			"projectPathLabel": "GitLab project path",
+			"webhookUrlLabel": "Webhook URL",
+			"secretLabel": "Secret token",
+			"setupHint": "When every linked issue is closed, the task moves to the Test column. If an issue reopens during testing, the task goes back to In Progress. Move it to Done yourself. Target columns can be changed in the workflow settings.",
+			"copy": "Copy",
+			"connect": "Connect GitLab",
+			"saveChanges": "Save changes",
+			"disconnect": "Disconnect"
 		},
 		"mattermostIntegration": {
 			"validation": {
@@ -1293,6 +1314,8 @@
 			"githubHint": "When a GitHub event occurs, move the linked task to a column.",
 			"giteaHeading": "Gitea",
 			"giteaHint": "When a Gitea webhook event occurs, move the linked task to a column.",
+			"gitlabHeading": "GitLab",
+			"gitlabHint": "Move the main task to a column based on the state of its linked GitLab issues.",
 			"selectColumnPlaceholder": "Select column...",
 			"toastUpdated": "Workflow rule updated",
 			"toastError": "Failed to update rule",
@@ -1301,7 +1324,9 @@
 				"pr_opened": "PR Opened",
 				"pr_merged": "PR Merged",
 				"issue_opened": "Issue Opened",
-				"issue_closed": "Issue Closed"
+				"issue_closed": "Issue Closed",
+				"all_issues_closed": "All linked issues closed",
+				"issue_reopened": "Issue reopened during testing"
 			}
 		},
 		"externalLinks": {

@@ -566,7 +566,9 @@
 			"giteaSectionTitle": "Gitea Integratie",
 			"giteaSectionSubtitle": "Synchroniseer taken met een zelf-gehoste Gitea-instantie (issues, PR's, webhooks).",
 			"telegramSectionTitle": "Telegram Integratie",
-			"telegramSectionSubtitle": "Verstuur updates van projecttaken naar een Telegram-chat of -topic met een bot."
+			"telegramSectionSubtitle": "Verstuur updates van projecttaken naar een Telegram-chat of -topic met een bot.",
+			"gitlabSectionTitle": "GitLab Integration",
+			"gitlabSectionSubtitle": "Move a main task to testing automatically when every linked GitLab issue is closed."
 		},
 		"projectVisibility": {
 			"pageTitle": "Projectzichtbaarheid",
@@ -889,10 +891,14 @@
 				"pr_opened": "PR Geopend",
 				"pr_merged": "PR Samengevoegd",
 				"issue_opened": "Issue Geopend",
-				"issue_closed": "Issue Gesloten"
+				"issue_closed": "Issue Gesloten",
+				"all_issues_closed": "All linked issues closed",
+				"issue_reopened": "Issue reopened during testing"
 			},
 			"giteaHeading": "Gitea",
-			"giteaHint": "Wanneer een Gitea-webhookgebeurtenis plaatsvindt, verplaats de gekoppelde taak naar een kolom."
+			"giteaHint": "Wanneer een Gitea-webhookgebeurtenis plaatsvindt, verplaats de gekoppelde taak naar een kolom.",
+			"gitlabHeading": "GitLab",
+			"gitlabHint": "Move the main task to a column based on the state of its linked GitLab issues."
 		},
 		"externalLinks": {
 			"resources": "Bronnen",
@@ -1288,6 +1294,25 @@
 			"connect": "Verbind Telegram",
 			"saveChanges": "Wijzigingen opslaan",
 			"disconnect": "Ontkoppelen"
+		},
+		"gitlabIntegration": {
+			"toast": {
+				"saved": "GitLab integration saved",
+				"saveError": "Failed to save GitLab integration",
+				"removed": "GitLab integration removed",
+				"removeError": "Failed to remove GitLab integration",
+				"copied": "Copied"
+			},
+			"connectionHint": "Enter the GitLab project path to connect, then add the webhook URL and secret below under GitLab Settings > Webhooks (trigger: issue events only). Put a task key such as NC-12 in a GitLab issue title or description to link it to a task in this project.",
+			"connected": "Connected",
+			"projectPathLabel": "GitLab project path",
+			"webhookUrlLabel": "Webhook URL",
+			"secretLabel": "Secret token",
+			"setupHint": "When every linked issue is closed, the task moves to the Test column. If an issue reopens during testing, the task goes back to In Progress. Move it to Done yourself. Target columns can be changed in the workflow settings.",
+			"copy": "Copy",
+			"connect": "Connect GitLab",
+			"saveChanges": "Save changes",
+			"disconnect": "Disconnect"
 		}
 	},
 	"navigation": {

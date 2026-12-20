@@ -831,7 +831,9 @@
 			"mattermostSectionTitle": "Mattermost Integration",
 			"mattermostSectionSubtitle": "Send project task updates into a Mattermost channel with an incoming webhook.",
 			"telegramSectionTitle": "Telegram एकीकरण",
-			"telegramSectionSubtitle": "बॉट के साथ Telegram चैट या टॉपिक में प्रोजेक्ट कार्य अपडेट भेजें।"
+			"telegramSectionSubtitle": "बॉट के साथ Telegram चैट या टॉपिक में प्रोजेक्ट कार्य अपडेट भेजें।",
+			"gitlabSectionTitle": "GitLab Integration",
+			"gitlabSectionSubtitle": "Move a main task to testing automatically when every linked GitLab issue is closed."
 		},
 		"projectVisibility": {
 			"pageTitle": "प्रोजेक्ट दृश्यता",
@@ -1278,8 +1280,12 @@
 				"pr_opened": "PR खुला",
 				"pr_merged": "PR मर्ज किया",
 				"issue_opened": "Issue खुला",
-				"issue_closed": "Issue बंद"
-			}
+				"issue_closed": "Issue बंद",
+				"all_issues_closed": "All linked issues closed",
+				"issue_reopened": "Issue reopened during testing"
+			},
+			"gitlabHeading": "GitLab",
+			"gitlabHint": "Move the main task to a column based on the state of its linked GitLab issues."
 		},
 		"externalLinks": {
 			"resources": "संसाधन",
@@ -1288,6 +1294,25 @@
 			"merged": "मर्ज किया",
 			"draft": "ड्राफ़्ट",
 			"open": "खुला"
+		},
+		"gitlabIntegration": {
+			"toast": {
+				"saved": "GitLab integration saved",
+				"saveError": "Failed to save GitLab integration",
+				"removed": "GitLab integration removed",
+				"removeError": "Failed to remove GitLab integration",
+				"copied": "Copied"
+			},
+			"connectionHint": "Enter the GitLab project path to connect, then add the webhook URL and secret below under GitLab Settings > Webhooks (trigger: issue events only). Put a task key such as NC-12 in a GitLab issue title or description to link it to a task in this project.",
+			"connected": "Connected",
+			"projectPathLabel": "GitLab project path",
+			"webhookUrlLabel": "Webhook URL",
+			"secretLabel": "Secret token",
+			"setupHint": "When every linked issue is closed, the task moves to the Test column. If an issue reopens during testing, the task goes back to In Progress. Move it to Done yourself. Target columns can be changed in the workflow settings.",
+			"copy": "Copy",
+			"connect": "Connect GitLab",
+			"saveChanges": "Save changes",
+			"disconnect": "Disconnect"
 		}
 	},
 	"navigation": {

@@ -19,6 +19,8 @@ const GITHUB_EVENT_TYPES = [
   "issue_closed",
 ] as const;
 
+const GITLAB_EVENT_TYPES = ["all_issues_closed", "issue_reopened"] as const;
+
 type WorkflowEditorProps = {
   projectId: string;
 };
@@ -47,9 +49,13 @@ export default function WorkflowEditor({ projectId }: WorkflowEditorProps) {
   }
 
   const renderRuleSection = (
-    integrationType: "github" | "gitea",
-    headingKey: "githubHeading" | "giteaHeading",
-    hintKey: "githubHint" | "giteaHint",
+    integrationType: "github" | "gitea" | "gitlab",
+    headingKey: "githubHeading" | "giteaHeading" | "gitlabHeading",
+    hintKey: "githubHint" | "giteaHint" | "gitlabHint",
+    eventTypes: readonly (
+      | (typeof GITHUB_EVENT_TYPES)[number]
+      | (typeof GITLAB_EVENT_TYPES)[number]
+    )[] = GITHUB_EVENT_TYPES,
   ) => (
     <div className="space-y-4">
       <div className="space-y-1">
@@ -62,7 +68,7 @@ export default function WorkflowEditor({ projectId }: WorkflowEditorProps) {
       </div>
 
       <div className="space-y-2">
-        {GITHUB_EVENT_TYPES.map((eventType) => {
+        {eventTypes.map((eventType) => {
           const currentRule = rules?.find(
             (r) =>
               r.integrationType === integrationType &&
@@ -130,6 +136,12 @@ export default function WorkflowEditor({ projectId }: WorkflowEditorProps) {
     <div className="space-y-10">
       {renderRuleSection("github", "githubHeading", "githubHint")}
       {renderRuleSection("gitea", "giteaHeading", "giteaHint")}
+      {renderRuleSection(
+        "gitlab",
+        "gitlabHeading",
+        "gitlabHint",
+        GITLAB_EVENT_TYPES,
+      )}
     </div>
   );
 }

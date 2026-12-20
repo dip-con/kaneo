@@ -199,6 +199,16 @@ export const slackIntegrationSchema = v.object({
   updatedAt: v.date(),
 });
 
+export const gitlabIntegrationSchema = v.object({
+  id: v.string(),
+  projectId: v.string(),
+  projectPath: v.string(),
+  webhookSecret: v.string(),
+  isActive: v.nullable(v.boolean()),
+  createdAt: v.date(),
+  updatedAt: v.date(),
+});
+
 export const mattermostIntegrationSchema = v.object({
   id: v.string(),
   projectId: v.string(),

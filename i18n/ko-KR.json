@@ -660,6 +660,8 @@
 			"githubSectionSubtitle": "작업을 GitHub 이슈와 동기화하고 양방향 동기화를 활성화합니다.",
 			"giteaSectionTitle": "Gitea 연동",
 			"giteaSectionSubtitle": "자체 호스팅 Gitea 인스턴스(이슈, PR, 웹훅)와 작업을 동기화합니다.",
+			"gitlabSectionTitle": "GitLab 연동",
+			"gitlabSectionSubtitle": "연결된 GitLab 이슈가 모두 닫히면 메인 작업을 테스트로 자동 이동합니다.",
 			"discordSectionTitle": "Discord 연동",
 			"discordSectionSubtitle": "웹훅을 사용하여 프로젝트 작업 업데이트를 Discord 채널로 전송합니다.",
 			"genericWebhookSectionTitle": "일반 웹훅",
@@ -857,6 +859,25 @@
 			"browseNeedsCredentials": "찾아보려면 Gitea URL과 토큰을 입력하세요",
 			"loadingRepos": "저장소 로딩 중…",
 			"retry": "재시도"
+		},
+		"gitlabIntegration": {
+			"toast": {
+				"saved": "GitLab 연동이 저장되었습니다",
+				"saveError": "GitLab 연동 저장에 실패했습니다",
+				"removed": "GitLab 연동이 제거되었습니다",
+				"removeError": "GitLab 연동 제거에 실패했습니다",
+				"copied": "복사되었습니다"
+			},
+			"connectionHint": "GitLab 프로젝트 경로를 입력해 연결한 뒤, 아래 웹훅 URL과 시크릿을 GitLab 설정 > 웹훅에 등록하세요(트리거: 이슈 이벤트만). GitLab 이슈 제목이나 본문에 작업 키(예: NC-12)를 쓰면 이 프로젝트의 작업에 연결됩니다.",
+			"connected": "연결됨",
+			"projectPathLabel": "GitLab 프로젝트 경로",
+			"webhookUrlLabel": "웹훅 URL",
+			"secretLabel": "시크릿 토큰",
+			"setupHint": "연결된 이슈가 모두 닫히면 작업이 '테스트' 컬럼으로 이동하고, 테스트 중에 이슈가 다시 열리면 '진행 중'으로 돌아갑니다. 완료는 직접 옮기세요. 대상 컬럼은 워크플로 설정에서 바꿀 수 있습니다.",
+			"copy": "복사",
+			"connect": "GitLab 연결",
+			"saveChanges": "변경사항 저장",
+			"disconnect": "연결 해제"
 		},
 		"mattermostIntegration": {
 			"validation": {
@@ -1108,6 +1129,8 @@
 			"githubHint": "GitHub 이벤트가 발생하면 연결된 작업을 컬럼으로 이동합니다.",
 			"giteaHeading": "Gitea",
 			"giteaHint": "Gitea 웹훅 이벤트가 발생하면 연결된 작업을 컬럼으로 이동합니다.",
+			"gitlabHeading": "GitLab",
+			"gitlabHint": "연결된 GitLab 이슈 상태에 따라 메인 작업을 컬럼으로 이동합니다.",
 			"selectColumnPlaceholder": "컬럼 선택...",
 			"toastUpdated": "워크플로 규칙이 업데이트되었습니다",
 			"toastError": "규칙 업데이트에 실패했습니다",
@@ -1116,7 +1139,9 @@
 				"pr_opened": "PR 열림",
 				"pr_merged": "PR 병합됨",
 				"issue_opened": "이슈 열림",
-				"issue_closed": "이슈 닫힘"
+				"issue_closed": "이슈 닫힘",
+				"all_issues_closed": "연결된 이슈 모두 닫힘",
+				"issue_reopened": "테스트 중 이슈 다시 열림"
 			}
 		},
 		"externalLinks": {

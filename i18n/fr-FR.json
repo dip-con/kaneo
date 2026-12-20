@@ -669,7 +669,9 @@
 			"slackSectionTitle": "Intégration Slack",
 			"slackSectionSubtitle": "Envoyez les mises à jour des tâches du projet dans un canal Slack via un webhook entrant.",
 			"mattermostSectionTitle": "Mattermost Integration",
-			"mattermostSectionSubtitle": "Send project task updates into a Mattermost channel with an incoming webhook."
+			"mattermostSectionSubtitle": "Send project task updates into a Mattermost channel with an incoming webhook.",
+			"gitlabSectionTitle": "GitLab Integration",
+			"gitlabSectionSubtitle": "Move a main task to testing automatically when every linked GitLab issue is closed."
 		},
 		"projectVisibility": {
 			"pageTitle": "Visibilité du projet",
@@ -1116,8 +1118,12 @@
 				"pr_opened": "PR Ouverte",
 				"pr_merged": "PR Fusionné",
 				"issue_opened": "Problème Ouvert",
-				"issue_closed": "Problème Fermé"
-			}
+				"issue_closed": "Problème Fermé",
+				"all_issues_closed": "All linked issues closed",
+				"issue_reopened": "Issue reopened during testing"
+			},
+			"gitlabHeading": "GitLab",
+			"gitlabHint": "Move the main task to a column based on the state of its linked GitLab issues."
 		},
 		"externalLinks": {
 			"resources": "Ressources",
@@ -1288,6 +1294,25 @@
 			"updateError": "Échec de la mise à jour du label",
 			"deleteError": "Échec de la suppression du label",
 			"nameRequired": "Le nom du label est requis"
+		},
+		"gitlabIntegration": {
+			"toast": {
+				"saved": "GitLab integration saved",
+				"saveError": "Failed to save GitLab integration",
+				"removed": "GitLab integration removed",
+				"removeError": "Failed to remove GitLab integration",
+				"copied": "Copied"
+			},
+			"connectionHint": "Enter the GitLab project path to connect, then add the webhook URL and secret below under GitLab Settings > Webhooks (trigger: issue events only). Put a task key such as NC-12 in a GitLab issue title or description to link it to a task in this project.",
+			"connected": "Connected",
+			"projectPathLabel": "GitLab project path",
+			"webhookUrlLabel": "Webhook URL",
+			"secretLabel": "Secret token",
+			"setupHint": "When every linked issue is closed, the task moves to the Test column. If an issue reopens during testing, the task goes back to In Progress. Move it to Done yourself. Target columns can be changed in the workflow settings.",
+			"copy": "Copy",
+			"connect": "Connect GitLab",
+			"saveChanges": "Save changes",
+			"disconnect": "Disconnect"
 		}
 	},
 	"navigation": {

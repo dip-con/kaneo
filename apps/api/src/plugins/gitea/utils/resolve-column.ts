@@ -6,6 +6,10 @@ export async function resolveTargetStatus(
   projectId: string,
   eventType: string,
   fallbackStatus: string,
+  {
+    integrationType = "gitea",
+    fallbackToFirstColumn = true,
+  }: { integrationType?: string; fallbackToFirstColumn?: boolean } = {},
 ): Promise<string> {
   const projectColumns = await db
     .select({
@@ -23,7 +27,7 @@ export async function resolveTargetStatus(
   const rule = await db.query.workflowRuleTable.findFirst({
     where: and(
       eq(workflowRuleTable.projectId, projectId),
-      eq(workflowRuleTable.integrationType, "gitea"),
+      eq(workflowRuleTable.integrationType, integrationType),
       eq(workflowRuleTable.eventType, eventType),
     ),
   });
@@ -42,6 +46,10 @@ export async function resolveTargetStatus(
   );
   if (fallbackColumn) {
     return fallbackColumn.slug;
+  }
+
+  if (!fallbackToFirstColumn) {
+    return fallbackStatus;
   }
 
   return projectColumns[0]?.slug ?? fallbackStatus;

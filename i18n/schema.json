@@ -1,7 +1,7 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$id": "https://kaneo.app/i18n/schema.json",
-	"title": "bizcore FLOW locale schema",
+	"title": "Kaneo locale schema",
 	"type": "object",
 	"additionalProperties": false,
 	"properties": {
@@ -206,6 +206,9 @@
 						"title": {
 							"type": "string"
 						},
+						"description": {
+							"type": "string"
+						},
 						"troubleshooting": {
 							"type": "string"
 						},
@@ -217,14 +220,98 @@
 						},
 						"refreshPage": {
 							"type": "string"
+						},
+						"messages": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"cors": {
+									"type": "string"
+								},
+								"network": {
+									"type": "string"
+								},
+								"auth": {
+									"type": "string"
+								},
+								"server": {
+									"type": "string"
+								},
+								"unknown": {
+									"type": "string"
+								}
+							},
+							"required": ["cors", "network", "auth", "server", "unknown"]
+						},
+						"troubleshootingSteps": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"cors": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"checkApiRunning": {
+											"type": "string"
+										},
+										"checkApiUrl": {
+											"type": "string"
+										},
+										"verifyCorsOrigins": {
+											"type": "string"
+										},
+										"checkProtocol": {
+											"type": "string"
+										},
+										"checkAccessibility": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"checkApiRunning",
+										"checkApiUrl",
+										"verifyCorsOrigins",
+										"checkProtocol",
+										"checkAccessibility"
+									]
+								},
+								"network": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"checkConnection": {
+											"type": "string"
+										},
+										"verifyApiRunning": {
+											"type": "string"
+										},
+										"tryRefresh": {
+											"type": "string"
+										},
+										"checkFirewall": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"checkConnection",
+										"verifyApiRunning",
+										"tryRefresh",
+										"checkFirewall"
+									]
+								}
+							},
+							"required": ["cors", "network"]
 						}
 					},
 					"required": [
 						"title",
+						"description",
 						"troubleshooting",
 						"tryAgain",
 						"viewDeploymentGuide",
-						"refreshPage"
+						"refreshPage",
+						"messages",
+						"troubleshootingSteps"
 					]
 				},
 				"formats": {
@@ -1044,6 +1131,12 @@
 								}
 							},
 							"required": ["acceptFailed", "acceptSuccess"]
+						},
+						"emailRequiredNotice": {
+							"type": "string"
+						},
+						"emailMismatchWarning": {
+							"type": "string"
 						}
 					},
 					"required": [
@@ -1069,7 +1162,9 @@
 						"youveBeenInvited",
 						"invitationFor",
 						"signIn",
-						"toast"
+						"toast",
+						"emailRequiredNotice",
+						"emailMismatchWarning"
 					]
 				},
 				"onboarding": {
@@ -3198,6 +3293,12 @@
 						"giteaSectionSubtitle": {
 							"type": "string"
 						},
+						"gitlabSectionTitle": {
+							"type": "string"
+						},
+						"gitlabSectionSubtitle": {
+							"type": "string"
+						},
 						"discordSectionTitle": {
 							"type": "string"
 						},
@@ -3213,10 +3314,10 @@
 						"slackSectionTitle": {
 							"type": "string"
 						},
-						"mattermostSectionTitle": {
+						"slackSectionSubtitle": {
 							"type": "string"
 						},
-						"slackSectionSubtitle": {
+						"mattermostSectionTitle": {
 							"type": "string"
 						},
 						"mattermostSectionSubtitle": {
@@ -3237,13 +3338,15 @@
 						"githubSectionSubtitle",
 						"giteaSectionTitle",
 						"giteaSectionSubtitle",
+						"gitlabSectionTitle",
+						"gitlabSectionSubtitle",
 						"discordSectionTitle",
 						"discordSectionSubtitle",
 						"genericWebhookSectionTitle",
 						"genericWebhookSectionSubtitle",
 						"slackSectionTitle",
-						"mattermostSectionTitle",
 						"slackSectionSubtitle",
+						"mattermostSectionTitle",
 						"mattermostSectionSubtitle",
 						"telegramSectionTitle",
 						"telegramSectionSubtitle"
@@ -3998,7 +4101,84 @@
 						"retry"
 					]
 				},
-				"slackIntegration": {
+				"gitlabIntegration": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"toast": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"saved": {
+									"type": "string"
+								},
+								"saveError": {
+									"type": "string"
+								},
+								"removed": {
+									"type": "string"
+								},
+								"removeError": {
+									"type": "string"
+								},
+								"copied": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"saved",
+								"saveError",
+								"removed",
+								"removeError",
+								"copied"
+							]
+						},
+						"connectionHint": {
+							"type": "string"
+						},
+						"connected": {
+							"type": "string"
+						},
+						"projectPathLabel": {
+							"type": "string"
+						},
+						"webhookUrlLabel": {
+							"type": "string"
+						},
+						"secretLabel": {
+							"type": "string"
+						},
+						"setupHint": {
+							"type": "string"
+						},
+						"copy": {
+							"type": "string"
+						},
+						"connect": {
+							"type": "string"
+						},
+						"saveChanges": {
+							"type": "string"
+						},
+						"disconnect": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"toast",
+						"connectionHint",
+						"connected",
+						"projectPathLabel",
+						"webhookUrlLabel",
+						"secretLabel",
+						"setupHint",
+						"copy",
+						"connect",
+						"saveChanges",
+						"disconnect"
+					]
+				},
+				"mattermostIntegration": {
 					"type": "object",
 					"additionalProperties": false,
 					"properties": {
@@ -4151,7 +4331,7 @@
 						"disconnect"
 					]
 				},
-				"mattermostIntegration": {
+				"slackIntegration": {
 					"type": "object",
 					"additionalProperties": false,
 					"properties": {
@@ -4999,6 +5179,12 @@
 						"giteaHint": {
 							"type": "string"
 						},
+						"gitlabHeading": {
+							"type": "string"
+						},
+						"gitlabHint": {
+							"type": "string"
+						},
 						"selectColumnPlaceholder": {
 							"type": "string"
 						},
@@ -5026,6 +5212,12 @@
 								},
 								"issue_closed": {
 									"type": "string"
+								},
+								"all_issues_closed": {
+									"type": "string"
+								},
+								"issue_reopened": {
+									"type": "string"
 								}
 							},
 							"required": [
@@ -5033,7 +5225,9 @@
 								"pr_opened",
 								"pr_merged",
 								"issue_opened",
-								"issue_closed"
+								"issue_closed",
+								"all_issues_closed",
+								"issue_reopened"
 							]
 						}
 					},
@@ -5044,6 +5238,8 @@
 						"githubHint",
 						"giteaHeading",
 						"giteaHint",
+						"gitlabHeading",
+						"gitlabHint",
 						"selectColumnPlaceholder",
 						"toastUpdated",
 						"toastError",
@@ -5106,8 +5302,9 @@
 				"columnEditor",
 				"githubIntegration",
 				"giteaIntegration",
-				"slackIntegration",
+				"gitlabIntegration",
 				"mattermostIntegration",
+				"slackIntegration",
 				"discordIntegration",
 				"genericWebhookIntegration",
 				"telegramIntegration",
