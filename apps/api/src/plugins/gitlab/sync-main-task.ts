@@ -134,7 +134,7 @@ export async function evaluateMainTask(taskId: string, integrationId: string) {
           RESOLVE_OPTIONS,
         );
 
-  const result = await updateTaskStatus(task.id, targetStatus);
+  const result = await updateTaskStatus(task.id, targetStatus, task.status);
   if (result.applied && result.before.status !== result.after.status) {
     await publishEvent("task.status_changed", {
       taskId: result.after.id,

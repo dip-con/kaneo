@@ -33,6 +33,7 @@ export async function findTaskById(taskId: string) {
 export async function updateTaskStatus(
   taskId: string,
   newStatus: string,
+  expectedStatus?: string,
 ): Promise<UpdateTaskStatusResult> {
   const task = await db.query.taskTable.findFirst({
     where: eq(taskTable.id, taskId),
@@ -60,10 +61,21 @@ export async function updateTaskStatus(
     return { applied: false };
   }
 
-  await db
+  // expectedStatus makes this a compare-and-set, so two webhook deliveries
+  // racing on the same task apply (and announce) the move only once.
+  const updated = await db
     .update(taskTable)
     .set({ status: newStatus, columnId })
-    .where(eq(taskTable.id, taskId));
+    .where(
+      expectedStatus === undefined
+        ? eq(taskTable.id, taskId)
+        : and(eq(taskTable.id, taskId), eq(taskTable.status, expectedStatus)),
+    )
+    .returning({ id: taskTable.id });
+
+  if (updated.length === 0) {
+    return { applied: false };
+  }
 
   const after = await db.query.taskTable.findFirst({
     where: eq(taskTable.id, taskId),

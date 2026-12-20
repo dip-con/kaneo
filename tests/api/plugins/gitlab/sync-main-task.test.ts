@@ -201,7 +201,11 @@ describe("syncGitlabIssue", () => {
         metadata: expect.objectContaining({ state: "closed" }),
       }),
     );
-    expect(mocks.updateTaskStatus).toHaveBeenCalledWith("task-1", "테스트");
+    expect(mocks.updateTaskStatus).toHaveBeenCalledWith(
+      "task-1",
+      "테스트",
+      "in-progress",
+    );
     expect(mocks.publishEvent).toHaveBeenCalledTimes(1);
     expect(mocks.publishEvent).toHaveBeenCalledWith(
       "task.status_changed",
